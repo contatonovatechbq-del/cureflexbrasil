@@ -1,0 +1,17 @@
+# Copie as variáveis abaixo para Settings > Environment Variables na Netlify.
+# NUNCA coloque essas chaves no HTML nem suba um arquivo .env com elas pro GitHub.
+
+# Chave secreta da Velani (gere uma NOVA no painel, a antiga foi exposta no chat)
+VELANI_SECRET_KEY=
+
+# Endereço do teu webhook depois de publicar, ex.: https://seudominio.com.br/api/webhook
+WEBHOOK_URL=
+
+# Onde tu recebe os dados de cada pedido (tamanho, lado, endereço). Use um dos dois, ou os dois.
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+DISCORD_WEBHOOK_URL=
+
+# Meta (Facebook/Instagram): API de Conversões. Gere um token NOVO no Gerenciador de Eventos.
+META_PIXEL_ID=1483345716522716
+META_CAPI_TOKEN=

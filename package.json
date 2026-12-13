@@ -1,0 +1,5 @@
+{
+  "name": "cureflex-checkout",
+  "private": true,
+  "engines": { "node": ">=18" }
+}

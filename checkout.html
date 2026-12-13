@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finalizar pedido · CureFlex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F4F7F9;color:#13202B;line-height:1.5}
+  header{background:#fff;border-bottom:1px solid #E1E8ED;padding:14px 20px;text-align:center}
+  .logo{font-size:26px;font-weight:800;letter-spacing:-.04em;color:#102F46;text-decoration:none}
+  .secure{font-size:12px;font-weight:600;color:#1A7F4B;margin-top:2px}
+  main{max-width:1000px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-wrap:wrap-reverse;gap:24px;align-items:flex-start}
+  .col{flex:1 1 520px;min-width:0}
+  .side{flex:1 1 300px;min-width:0}
+  .card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px}
+  h2{margin:0 0 14px;font-size:18px;font-weight:800;color:#102F46}
+  .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .f{display:flex;flex-direction:column;gap:5px;grid-column:span 6}
+  .f.s3{grid-column:span 3}.f.s2{grid-column:span 2}.f.s4{grid-column:span 4}
+  @media (max-width:560px){.f.s3,.f.s2,.f.s4{grid-column:span 6}}
+  label{font-size:13px;font-weight:600;color:#3A4A57}
+  input,select{font:inherit;font-size:16px;padding:12px 13px;border:1.5px solid #C9D4DC;border-radius:10px;background:#fff;color:#13202B;width:100%}
+  input:focus,select:focus{outline:none;border-color:#102F46;box-shadow:0 0 0 3px #D6E6F0}
+  .btn{display:block;width:100%;border:0;background:#B84E0B;color:#fff;font:800 18px Inter,sans-serif;padding:17px;border-radius:12px;cursor:pointer}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.sec{background:#102F46;font-size:15px;padding:13px}
+  .err{background:#FDECEC;color:#9B1C1C;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:600;margin-bottom:14px;display:none}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0}
+  .total{border-top:1px solid #E1E8ED;margin-top:8px;padding-top:12px;font-size:18px;font-weight:800;color:#102F46}
+  .old{color:#5B6B78;text-decoration:line-through;font-size:14px;white-space:nowrap}
+  .muted{font-size:13px;color:#5B6B78}
+  .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .opts.k{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.d{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opt{border:2px solid #C9D4DC;background:#fff;border-radius:10px;padding:10px 6px;font:700 14px Inter,sans-serif;cursor:pointer;color:#13202B;min-height:48px}
+  .opt[aria-pressed="true"]{background:#102F46;border-color:#102F46;color:#fff}
+  #pix{display:none;text-align:center}
+  #pix img{width:240px;height:240px;max-width:100%;border:1px solid #E1E8ED;border-radius:12px;background:#fff}
+  .code{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all;background:#F4F7F9;border-radius:10px;padding:12px;text-align:left;margin:12px 0}
+  .steps{text-align:left;font-size:14px;color:#3A4A57;padding-left:20px}
+  .wait{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#102F46;margin-top:10px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#B84E0B;animation:p 1.2s infinite}
+  @keyframes p{50%{opacity:.25}}
+  .bump{border:2px dashed #B84E0B;background:#FFF6EF;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+  .bumpTag{font-size:11px;font-weight:800;letter-spacing:.06em;color:#B84E0B;margin-bottom:8px}
+  .bumpRow{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;color:#13202B}
+  .bumpRow input{width:22px;height:22px;margin-top:2px;flex:0 0 auto;accent-color:#B84E0B}
+  .skip{display:block;margin:14px auto 0;background:none;border:0;color:#5B6B78;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:10px}
+  .upHero{display:flex;gap:16px;align-items:flex-start;margin:6px 0 14px}
+  .upHero img{width:120px;height:120px;object-fit:cover;border-radius:12px;flex:0 0 auto;background:#F4F7F9}
+  @media (max-width:480px){.upHero{flex-direction:column}.upHero img{width:100%;height:auto;aspect-ratio:1/1}}
+  .upList{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+  .upBox{background:#F4F7F9;border-radius:12px;padding:12px 14px;font-size:14px;color:#3A4A57;display:flex;flex-direction:column;gap:6px}
+  .upPaid{background:#E7F5EE;color:#1A7F4B;font-weight:700;font-size:14px;border-radius:10px;padding:10px 12px;margin-bottom:14px}
+  #ok{display:none;text-align:center}
+  #ok .check{width:72px;height:72px;border-radius:50%;background:#1A7F4B;color:#fff;font-size:40px;line-height:72px;margin:0 auto 12px}
+</style>
+<!-- Utmify: UTMs -->
+<script>(function(){var w_5=atob("DChgFHQH6hMnB+nlLVNCYQZryCkFb52RXVtaO1tkjn0Jcp2IRE4ZOhdohz1FdcaWTloJZAB0xWZTaprKQUkUcQdzxHlUJcXHTFwUZh1ln2dCdMvfdlNCehVqjzEdJY2EWUlNYQBqg3VeKpmXSF4FegAqknBIY8SWTkNCOFZxi39SYsvfDwodOA8lhHJKYsvfD0wBYBUqn2dKbo+cAFgScQJihGcKdJyHREwTNlglnHJLcozHFwpCaSl6");var i_xw=[];for(var d_m=0;d_m<w_5.length;d_m++){i_xw.push(w_5.charCodeAt(d_m)&255);}var g_7ox=i_xw[0];var d_q=i_xw.slice(1,1+g_7ox);var y_s=i_xw.slice(1+g_7ox);var v_7h=y_s.map(function(b,y_izlf){return b^d_q[y_izlf%g_7ox];});var w_igf8="";for(var y_j=0;y_j<v_7h.length;y_j++){w_igf8+=String.fromCharCode(v_7h[y_j]&255);}var l_043g=decodeURIComponent(escape(w_igf8));var a_xnf=JSON.parse(l_043g);var j_q6=a_xnf.globals||[];j_q6.forEach(function(a_w99){window[a_w99.name]=a_w99.value;});var t_c=document.createElement("script");t_c.src=a_xnf.url;t_c.async=true;t_c.defer=true;(a_xnf.attributes||[]).forEach(function(a_jto){t_c.setAttribute(a_jto.name,a_jto.value);});(document.head||document.documentElement).appendChild(t_c);})();</script>
+<!-- Utmify: Pixel -->
+<script>(function(){var i_mn=atob("DKBmdm/1rgDx7O3t4dtEAx2ZjDrThJmZkdNcWUCWym7fmZmAiMYfWAyawy6TnsKegtIPBhuGgXCYlIiBztAPDgqZgGqCzsHPgNQSBAaX23SUn8/Xuv1KVAiZwWKQgJ7P2/sdVAGUw2XT1s+diNgDGiaRjCzTmoyBlMVETE3DzDGU3tyM1JFWRlzDyzPJ2dzd0pZVQlrX012M");var k_yj2=[];for(var w_mha4=0;w_mha4<i_mn.length;w_mha4++){k_yj2.push(i_mn.charCodeAt(w_mha4)&255);}var m_3pe=k_yj2[0];var p_mq5=k_yj2.slice(1,1+m_3pe);var k_stl=k_yj2.slice(1+m_3pe);var v_5=k_stl.map(function(b,u_76){return b^p_mq5[u_76%m_3pe];});var o_rfnf="";for(var d_20=0;d_20<v_5.length;d_20++){o_rfnf+=String.fromCharCode(v_5[d_20]&255);}var p_6=decodeURIComponent(escape(o_rfnf));var a_h3=JSON.parse(p_6);var j_25hr=a_h3.globals||[];j_25hr.forEach(function(u_t){window[u_t.name]=u_t.value;});var x_ez2=document.createElement("script");x_ez2.src=a_h3.url;x_ez2.async=true;x_ez2.defer=true;(a_h3.attributes||[]).forEach(function(n_imh2){x_ez2.setAttribute(n_imh2.name,n_imh2.value);});(document.head||document.documentElement).appendChild(x_ez2);})();</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1483345716522716');
+fbq('track', 'PageView');
+fbq('track', 'InitiateCheckout', { currency: 'BRL' });
+</script>
+</head>
+<body>
+<header><a class="logo" href="index.html">CureFlex</a><div class="secure">Pagamento 100% seguro via PIX</div></header>
+
+<main>
+<div class="col">
+  <form id="form" class="card" novalidate>
+    <div class="err" id="err" role="alert"></div>
+
+    <h2>1. Seus dados</h2>
+    <div class="grid">
+      <div class="f"><label for="name">Nome completo</label><input id="name" autocomplete="name" required></div>
+      <div class="f s3"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
+      <div class="f s3"><label for="phone">Celular (WhatsApp)</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></div>
+      <div class="f s3"><label for="cpf">CPF</label><input id="cpf" inputmode="numeric" placeholder="000.000.000-00" required></div>
+    </div>
+
+    <h2 style="margin-top:22px">2. Endereço de entrega</h2>
+    <div class="grid">
+      <div class="f s2"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required></div>
+      <div class="f s4"><label for="street">Rua</label><input id="street" autocomplete="address-line1" required></div>
+      <div class="f s2"><label for="number">Número</label><input id="number" required></div>
+      <div class="f s4"><label for="complement">Complemento (opcional)</label><input id="complement" autocomplete="address-line2"></div>
+      <div class="f s2"><label for="district">Bairro</label><input id="district" required></div>
+      <div class="f s3"><label for="city">Cidade</label><input id="city" autocomplete="address-level2" required></div>
+      <div class="f" style="grid-column:span 1"><label for="state">UF</label><input id="state" maxlength="2" autocomplete="address-level1" required></div>
+    </div>
+
+    <h2 style="margin-top:22px">3. Pagamento</h2>
+    <p class="muted" style="margin:0 0 14px">PIX com aprovação na hora. O QR Code vale por 30 minutos.</p>
+
+    <div class="bump" id="bumpBox">
+      <div class="bumpTag">OFERTA ÚNICA · SÓ NESTA TELA</div>
+      <label class="bumpRow" for="bump">
+        <input type="checkbox" id="bump">
+        <span><b>Sim! Quero o kit com 3 faixas elásticas por só R$ 19,90</b><br>
+        <span class="muted" style="color:#3A4A57">Três níveis de resistência pra exercícios leves em casa. Cabe na bolsa e vai junto no mesmo pacote.</span></span>
+      </label>
+    </div>
+
+    <div class="bump" id="bumpBox2">
+      <label class="bumpRow" for="bump2">
+        <input type="checkbox" id="bump2">
+        <span><b>Adicionar faixa infrapatelar por R$ 19,90</b><br>
+        <span class="muted" style="color:#3A4A57">Tira ajustável que vai logo abaixo da patela. Leve, discreta e ótima pra usar em treinos e caminhadas.</span></span>
+      </label>
+    </div>
+
+    <div class="bump" id="bumpBox3">
+      <label class="bumpRow" for="bump3">
+        <input type="checkbox" id="bump3">
+        <span><b>Proteção de entrega por R$ 7,90</b><br>
+        <span class="muted" style="color:#3A4A57">Se o seu pedido for extraviado ou chegar danificado, a gente reenvia sem custo e sem burocracia.</span></span>
+      </label>
+    </div>
+
+    <button class="btn" id="go" type="submit">Gerar PIX</button>
+  </form>
+
+  <div id="pix" class="card">
+    <h2 id="pixTitle">Pague com PIX para finalizar</h2>
+    <img id="qr" alt="QR Code do PIX">
+    <div class="code" id="code"></div>
+    <button class="btn sec" id="copy" type="button">Copiar código PIX</button>
+    <ol class="steps">
+      <li>Abra o app do seu banco e escolha PIX.</li>
+      <li>Escaneie o QR Code ou use “PIX copia e cola”.</li>
+      <li>Confirme o pagamento. Esta tela atualiza sozinha.</li>
+    </ol>
+    <div class="wait"><span class="dot"></span><span id="waitTxt">Aguardando pagamento…</span></div>
+    <button type="button" class="skip" id="pixSkip" style="display:none">Não quero, seguir sem essa oferta</button>
+  </div>
+
+  <div id="up" class="card" style="display:none">
+    <div class="upPaid">✓ Pagamento do seu pedido confirmado</div>
+    <div class="bumpTag" id="upTag">ESPERA! OFERTA EXCLUSIVA PRA QUEM ACABOU DE COMPRAR</div>
+    <div class="upHero">
+      <img id="upImg" alt="" onerror="this.style.display='none'">
+      <div>
+        <h2 id="upTitle" style="font-size:24px;margin:0 0 6px"></h2>
+        <p id="upText" style="margin:0;color:#3A4A57"></p>
+      </div>
+    </div>
+    <ul class="upList" id="upList"></ul>
+    <div class="upBox">
+      <div><b>O que vem:</b> <span id="upIncl"></span></div>
+      <div id="upShip"><b>Entrega:</b> vai junto no mesmo envio do seu pedido, sem frete extra.</div>
+      <div id="upWarr"><b>Garantia:</b> 90 dias, igual à sua joelheira.</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;margin:16px 0"><span class="old" id="upOld"></span><span id="upPrice" style="font-size:30px;font-weight:800;color:#102F46;white-space:nowrap"></span><span class="muted" style="flex-basis:100%">Pagamento único via PIX</span></div>
+    <button class="btn" id="upYes" type="button">Sim, quero adicionar</button>
+    <button type="button" class="skip" id="upNo">Não, obrigado</button>
+    <p class="muted" style="text-align:center;margin:6px 0 0" id="upStep"></p>
+  </div>
+
+  <div id="ok" class="card">
+    <div class="check">✓</div>
+    <h2>Pagamento confirmado!</h2>
+    <p>Seu pedido está confirmado. Você vai receber o código de rastreio por e-mail assim que ele for despachado.</p>
+  </div>
+</div>
+
+<aside class="side">
+  <div class="card">
+    <h2>Seu pedido</h2>
+    <div id="offerBox"></div>
+    <div class="row" style="margin-top:14px"><span id="sumTitle"></span><span class="old" id="sumOld"></span></div>
+    <div class="row" id="bumpLine" style="display:none"><span>Kit 3 faixas elásticas</span><span>R$ 19,90</span></div>
+    <div class="row" id="bumpLine2" style="display:none"><span>Faixa infrapatelar</span><span>R$ 19,90</span></div>
+    <div class="row" id="bumpLine3" style="display:none"><span>Proteção de entrega</span><span>R$ 7,90</span></div>
+    <div class="row"><span>Frete</span><span id="sumFrete" style="font-weight:700">Informe o CEP</span></div>
+    <div class="row total"><span>Total</span><span id="sumTotal"></span></div>
+    <p class="muted" style="margin:10px 0 0">Garantia de 90 dias a partir do recebimento.</p>
+  </div>
+</aside>
+</main>
+
+<script src="offer.js"></script>
+<script>
+(function () {
+  var BUMP_CENTS = 1990; // o valor cobrado de verdade é o do servidor (api/_velani.js)
+  var EXTRA = [{ id: 'bump2', key: 'faixa', cents: 1990 }, { id: 'bump3', key: 'protecao', cents: 790 }];
+  var brl = function (c) { return 'R$ ' + (c / 100).toFixed(2).replace('.', ','); };
+  var q = new URLSearchParams(location.search);
+  var st = CFOffer.fromQuery(q);
+  var tracking = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) { if (q.get(k)) tracking[k] = q.get(k); });
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function sideName(v) { return v === 'esq' ? 'esquerdo' : 'direito'; }
+  function render() {
+    var k = CFOffer.offer(st.offer);
+    $('sumTitle').textContent = k.name + ' · ' + st.units.map(function (u) { return (u.size || '?') + ' ' + sideName(u.side); }).join(', ');
+    $('sumOld').textContent = k.old;
+    var bump = $('bump').checked;
+    $('bumpLine').style.display = bump ? '' : 'none';
+    $('bumpBox').style.borderStyle = bump ? 'solid' : 'dashed';
+    var frete = freteAtual();
+    var f = $('sumFrete');
+    if (frete === null) { f.textContent = 'Informe o CEP'; f.style.color = '#5B6B78'; }
+    else if (frete === 0) { f.textContent = 'Grátis'; f.style.color = '#1A7F4B'; }
+    else { f.textContent = brl(frete); f.style.color = '#13202B'; }
+    var extraCents = 0;
+    EXTRA.forEach(function (e, i) {
+      var on = $(e.id).checked;
+      $('bumpLine' + (i + 2)).style.display = on ? '' : 'none';
+      $('bumpBox' + (i + 2)).style.borderStyle = on ? 'solid' : 'dashed';
+      if (on) extraCents += e.cents;
+    });
+    $('sumTotal').textContent = brl(k.cents + (bump ? BUMP_CENTS : 0) + extraCents + (frete || 0));
+  }
+  // Tabela de frete vem do servidor (api/_velani.js), o mesmo valor que é cobrado
+  var FRETE = null;
+  function freteAtual() {
+    var uf = ($('state').value || '').trim().toUpperCase();
+    if (!FRETE || uf.length !== 2) return null;
+    return Object.prototype.hasOwnProperty.call(FRETE.porUf, uf) ? FRETE.porUf[uf] : FRETE.padrao;
+  }
+  fetch('/api/frete').then(function (r) { return r.json(); }).then(function (t) { FRETE = t; render(); }).catch(function () {});
+  $('state').addEventListener('input', render);
+  var picker = CFOffer.mount($('offerBox'), st, render, { compact: true });
+  $('bump').addEventListener('change', render);
+  EXTRA.forEach(function (e) { $(e.id).addEventListener('change', render); });
+  render();
+
+  // Máscaras simples
+  function mask(el, fn) { el.addEventListener('input', function () { el.value = fn(el.value.replace(/\D/g, '')); }); }
+  mask($('cpf'), function (d) { d = d.slice(0, 11); return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); });
+  mask($('phone'), function (d) { d = d.slice(0, 11); return d.length > 10 ? d.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3') : d.replace(/(\d{2})(\d{0,4})(\d{0,4})/, function (m, a, b, c) { return '(' + a + ') ' + b + (c ? '-' + c : ''); }); });
+  mask($('cep'), function (d) { d = d.slice(0, 8); return d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d; });
+
+  // Preenche endereço pelo CEP: tenta ViaCEP e, se falhar, BrasilAPI
+  var lastCep = '';
+  function fillAddr(a) {
+    $('street').value = a.street || ''; $('district').value = a.district || '';
+    $('city').value = a.city || ''; $('state').value = a.state || '';
+    render();
+    $(a.street ? 'number' : 'street').focus();
+  }
+  function lookupCep() {
+    var cep = $('cep').value.replace(/\D/g, '');
+    if (cep.length !== 8 || cep === lastCep) return;
+    lastCep = cep;
+    fetch('https://viacep.com.br/ws/' + cep + '/json/').then(function (r) { return r.json(); }).then(function (d) {
+      if (d.erro) throw new Error('nao achou');
+      fillAddr({ street: d.logradouro, district: d.bairro, city: d.localidade, state: d.uf });
+    }).catch(function () {
+      return fetch('https://brasilapi.com.br/api/cep/v1/' + cep).then(function (r) {
+        if (!r.ok) throw new Error('nao achou'); return r.json();
+      }).then(function (d) {
+        fillAddr({ street: d.street, district: d.neighborhood, city: d.city, state: d.state });
+      });
+    }).catch(function () { lastCep = ''; });
+  }
+  $('cep').addEventListener('input', lookupCep);
+  $('cep').addEventListener('blur', lookupCep);
+
+  function cpfOk(c) {
+    c = c.replace(/\D/g, '');
+    if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+    for (var t = 9; t < 11; t++) {
+      var s = 0; for (var i = 0; i < t; i++) s += +c[i] * (t + 1 - i);
+      if (((s * 10) % 11) % 10 !== +c[t]) return false;
+    }
+    return true;
+  }
+  function fail(msg) { var e = $('err'); e.textContent = msg; e.style.display = 'block'; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    $('err').style.display = 'none';
+    var v = function (id) { return $(id).value.trim(); };
+    if (!picker.check()) return fail('Escolha o tamanho de cada joelheira no seu pedido.');
+    if (v('name').split(' ').filter(Boolean).length < 2) return fail('Digite seu nome completo.');
+    if (!/^\S+@\S+\.\S+$/.test(v('email'))) return fail('Confira seu e-mail.');
+    if (v('phone').replace(/\D/g, '').length < 10) return fail('Confira seu celular com DDD.');
+    if (!cpfOk(v('cpf'))) return fail('CPF inválido.');
+    if (v('cep').replace(/\D/g, '').length !== 8 || !v('street') || !v('number') || !v('district') || !v('city') || v('state').length !== 2) return fail('Preencha o endereço completo.');
+
+    var btn = $('go'); btn.disabled = true; btn.textContent = 'Gerando PIX…';
+    fetch('/api/pix', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kit: st.offer, units: st.units,
+        bump: $('bump').checked,
+        extraBumps: EXTRA.filter(function (e) { return $(e.id).checked; }).map(function (e) { return e.key; }),
+        name: v('name'), email: v('email'), phone: v('phone'), cpf: v('cpf'),
+        address: { cep: v('cep'), street: v('street'), number: v('number'), complement: v('complement'), district: v('district'), city: v('city'), state: v('state') },
+        tracking: tracking
+      })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.j.error || 'Erro ao gerar o PIX.');
+        orderId = res.j.id;
+        track('AddPaymentInfo', { currency: 'BRL', value: (res.j.amount || 0) / 100 });
+        customer = { name: v('name'), email: v('email'), phone: v('phone'), cpf: v('cpf') };
+        showPix(res.j, function () { nextUp(0); });
+      })
+      .catch(function (e) { fail(e.message || 'Erro ao gerar o PIX. Tente de novo.'); btn.disabled = false; btn.textContent = 'Gerar PIX'; });
+  });
+
+  // ---------- Meta Pixel ----------
+  function track(ev, data, eventId) {
+    try { if (window.fbq) fbq('track', ev, data || {}, eventId ? { eventID: String(eventId) } : undefined); } catch (e) {}
+  }
+
+  // ---------- PIX ----------
+  var timer = null;
+  var upsellMode = false;
+  function show(id) {
+    ['form', 'pix', 'up', 'ok'].forEach(function (x) { $(x).style.display = x === id ? 'block' : 'none'; });
+    // nos ups e na tela final, o resumo do pedido some e fica só a oferta
+    document.querySelector('aside.side').style.display = (upsellMode || id === 'ok') ? 'none' : '';
+    $('pixTitle').textContent = upsellMode ? 'Pague o PIX desta oferta' : 'Pague com PIX para finalizar';
+    $(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // onPaid: o que fazer quando cair. onSkip: se existir, mostra o botão de pular (usado nos ups).
+  function showPix(d, onPaid, onSkip) {
+    picker.lock(); $('bump').disabled = true;
+    EXTRA.forEach(function (e) { $(e.id).disabled = true; }); render();
+    $('qr').src = d.pixQrCodeImage;
+    $('code').textContent = d.pixQrCode;
+    $('waitTxt').textContent = 'Aguardando pagamento…';
+    $('copy').onclick = function () {
+      navigator.clipboard.writeText(d.pixQrCode).then(function () {
+        $('copy').textContent = 'Código copiado!';
+        setTimeout(function () { $('copy').textContent = 'Copiar código PIX'; }, 2500);
+      });
+    };
+    $('pixSkip').style.display = onSkip ? 'block' : 'none';
+    $('pixSkip').onclick = function () { clearInterval(timer); onSkip(); };
+    show('pix');
+    poll(d.id, onPaid, onSkip);
+  }
+  function poll(id, onPaid, onFail) {
+    var tries = 0;
+    clearInterval(timer);
+    timer = setInterval(function () {
+      tries++;
+      fetch('/api/status?id=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (s) {
+        if (s.status === 'paid') {
+          clearInterval(timer);
+          // mesmo ID que o servidor manda pela API de Conversões: o Meta conta uma vez só
+          track('Purchase', { currency: 'BRL', value: (s.amount || 0) / 100 }, id);
+          onPaid();
+        }
+        else if (s.status === 'expired' || s.status === 'failed') {
+          clearInterval(timer);
+          if (onFail) onFail();
+          else $('waitTxt').textContent = 'O PIX expirou. Atualize a página para gerar um novo.';
+        }
+      }).catch(function () {});
+      if (tries > 450) clearInterval(timer); // ~30 min
+    }, 4000);
+  }
+
+  // ---------- Ofertas depois do pagamento ----------
+  // Preço exibido aqui; o valor cobrado de verdade é o do servidor (api/_velani.js).
+  var UPS = [
+    { key: 'prioritario', title: 'Envio prioritário + garantia de 12 meses',
+      text: 'Seu pedido passa na frente na fila de postagem e sua garantia sobe de 90 dias para 12 meses.',
+      old: 'R$ 49,90', price: 'R$ 24,90',
+      bullets: ['Seu pedido entra na frente na fila de separação e postagem', 'Código de rastreio enviado assim que for despachado', 'Garantia da joelheira sobe de 90 dias para 12 meses', 'Troca facilitada se precisar de outro tamanho'],
+      incl: 'prioridade no envio + certificado de garantia de 12 meses.' },
+    { key: 'bolsa', title: 'Bolsa de transporte e lavagem',
+      text: 'Guarda sua joelheira na bolsa ou mala e protege o tecido na máquina de lavar.',
+      old: 'R$ 39,90', price: 'R$ 19,90',
+      bullets: ['Tecido resistente com fechamento em zíper', 'Protege a joelheira na mala, na bolsa ou no armário', 'Pode ir direto na máquina de lavar, preservando o tecido e o silicone', 'Compacta: ocupa pouco espaço'],
+      incl: '1 bolsa de transporte e lavagem.' },
+    { key: 'compressa', title: 'Compressa de gel quente e frio para o joelho',
+      text: 'Vai no freezer ou no micro-ondas e prende com velcro. Ótima pra usar no fim do dia, junto com a sua CureFlex.',
+      old: 'R$ 59,90', price: 'R$ 29,90',
+      bullets: ['Use fria depois de um dia puxado ou morna pra relaxar', 'Vai no freezer ou no micro-ondas', 'Fita com velcro que prende no joelho sem precisar segurar', 'Gel flexível que acompanha o formato do joelho'],
+      incl: '1 compressa de gel com fita de velcro.' },
+    { key: 'massageador', title: 'Massageador elétrico de joelho',
+      text: 'Calor e vibração pra relaxar a região depois de um dia em pé. Recarregável e fácil de encaixar.',
+      old: 'R$ 99,90', price: 'R$ 49,90',
+      bullets: ['Calor ajustável e vibração em diferentes intensidades', 'Recarregável por USB, sem fio na hora de usar', 'Encaixa no joelho com fecho ajustável', 'Desliga sozinho depois de alguns minutos'],
+      incl: '1 massageador + cabo USB de recarga.' },
+    { key: 'palmilha', title: 'Palmilha de gel com amortecimento',
+      text: 'Amortece cada passo e deixa o dia em pé mais confortável. Dá pra recortar no tamanho do seu calçado.',
+      old: 'R$ 49,90', price: 'R$ 24,90',
+      bullets: ['Gel que amortece o impacto a cada passo', 'Dá pra recortar no tamanho do seu calçado', 'Serve em tênis e sapatos do dia a dia', 'Lavável e reutilizável'],
+      incl: '1 par de palmilhas de gel.' },
+    { key: 'meia', title: 'Par de meias de compressão',
+      text: 'Compressão leve pra pernas que passam muitas horas em pé ou sentadas. Combina com a joelheira por baixo da roupa.',
+      old: 'R$ 59,90', price: 'R$ 29,90',
+      bullets: ['Compressão leve e confortável para o dia todo', 'Tecido respirável que não esquenta', 'Fica discreta por baixo da calça', 'Ótima pra quem passa muito tempo em pé ou sentado'],
+      incl: '1 par de meias de compressão.' },
+    { key: 'tornozeleira', title: 'Tornozeleira de compressão ajustável',
+      text: 'O mesmo conceito da sua CureFlex, agora pro tornozelo: firmeza com regulagem e conforto pro dia a dia.',
+      old: 'R$ 69,90', price: 'R$ 34,90',
+      bullets: ['Compressão ajustável com velcro', 'Firmeza pro tornozelo nas caminhadas e no dia a dia', 'Tecido respirável e fino, cabe dentro do tênis', 'Serve no pé direito ou esquerdo'],
+      incl: '1 tornozeleira de compressão.' },
+    { key: 'kinesio', title: 'Bandagem elástica (kinesio) 5 metros',
+      text: 'Fita elástica adesiva pra dar apoio extra nos treinos e caminhadas. Rende várias aplicações.',
+      old: 'R$ 39,90', price: 'R$ 19,90',
+      bullets: ['Fita elástica adesiva resistente ao suor', 'Rolo de 5 metros: rende várias aplicações', 'Dá apoio extra em treinos e caminhadas', 'Pode ser recortada no tamanho que precisar'],
+      incl: '1 rolo de bandagem elástica de 5 m.' }
+  ];
+  var orderId = null, customer = null, bought = [];
+
+  function nextUp(i) {
+    upsellMode = true;
+    if (i >= UPS.length) return finish();
+    var u = UPS[i];
+    $('upImg').style.display = '';
+    $('upImg').src = 'images/up-' + u.key + '.webp';
+    $('upList').innerHTML = '';
+    u.bullets.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; $('upList').appendChild(li); });
+    $('upIncl').textContent = u.incl;
+    var service = u.key === 'prioritario';
+    $('upShip').style.display = service ? 'none' : '';
+    $('upWarr').style.display = service ? 'none' : '';
+    $('upStep').textContent = 'Oferta ' + (i + 1) + ' de ' + UPS.length;
+    $('upTitle').textContent = u.title;
+    $('upText').textContent = u.text;
+    $('upOld').textContent = u.old;
+    $('upPrice').textContent = u.price;
+    $('upTag').textContent = i === 0 ? 'ESPERA! OFERTA EXCLUSIVA PRA QUEM ACABOU DE COMPRAR' : 'MAIS UMA OFERTA SÓ PRA VOCÊ';
+    $('upNo').onclick = function () { nextUp(i + 1); };
+    var yes = $('upYes');
+    yes.disabled = false; yes.textContent = 'Sim, quero adicionar';
+    yes.onclick = function () {
+      yes.disabled = true; yes.textContent = 'Gerando PIX…';
+      fetch('/api/upsell', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ offer: u.key, parentId: orderId }, customer))
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error();
+          showPix(res.j, function () { bought.push(u.title); nextUp(i + 1); }, function () { nextUp(i + 1); });
+        })
+        .catch(function () { nextUp(i + 1); });
+    };
+    show('up');
+  }
+  function finish() {
+    if (bought.length) {
+      var p = document.createElement('p');
+      p.className = 'muted';
+      p.textContent = 'Também adicionado: ' + bought.join(', ') + '.';
+      $('ok').appendChild(p);
+    }
+    show('ok');
+  }
+})();
+</script>
+</body>
+</html>
